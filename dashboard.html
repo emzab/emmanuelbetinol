@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Card Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel form-panel">
+      <div class="title-row">
+        <h1>ID Card Dashboard</h1>
+        <button id="entryLogoutBtn" type="button" hidden>Logout</button>
+      </div>
+      <p class="hint">Upload logo/profile/signature and fine-tune layout.</p>
+      <div class="admin-access" id="adminAccess">
+        <button id="adminLoginBtn" type="button">Super Admin</button>
+        <button id="adminLockBtn" type="button" hidden>Lock Settings</button>
+        <button id="themeToggleBtn" type="button" aria-pressed="false">Dark Mode</button>
+        <span id="adminAccessState">Settings are locked</span>
+      </div>
+      <div class="action-row">
+        <button id="downloadFront" type="button">Download Front</button>
+        <button id="downloadBack" type="button">Download Back</button>
+        <button id="printBoth" type="button">Print Both</button>
+        <button id="approveId" type="button">Approve</button>
+        <button id="openApprovedIds" type="button">Approved IDs</button>
+      </div>
+      <p class="status" id="downloadStatus">&nbsp;</p>
+
+      <section id="adminSettingsPanel" class="admin-settings-panel">
+        <h2>Admin Settings</h2>
+        <div class="super-admin-tools">
+          <h3>Super Admin Credentials</h3>
+          <label>Current Password
+            <input id="superAdminCurrentPassword" type="password" placeholder="Enter current password" autocomplete="current-password" />
+          </label>
+          <label>New Username
+            <input id="superAdminNewUsername" type="text" placeholder="Enter new username" autocomplete="username" />
+          </label>
+          <label>New Password
+            <input id="superAdminNewPassword" type="password" placeholder="Enter new password" autocomplete="new-password" />
+          </label>
+          <label>Confirm Password
+            <input id="superAdminConfirmPassword" type="password" placeholder="Confirm new password" autocomplete="new-password" />
+          </label>
+          <button id="saveSuperAdminCredentials" type="button" class="company-adjust-toggle">Save Credentials</button>
+          <h3>Admin Account Credentials</h3>
+          <label>Super Admin Password
+            <input id="adminAccountCurrentSuperPassword" type="password" placeholder="Enter super admin password" autocomplete="current-password" />
+          </label>
+          <label>Admin Username
+            <input id="adminAccountNewUsername" type="text" placeholder="Enter new admin username" autocomplete="username" />
+          </label>
+          <label>Admin Password
+            <input id="adminAccountNewPassword" type="password" placeholder="Enter new admin password" autocomplete="new-password" />
+          </label>
+          <label>Confirm Admin Password
+            <input id="adminAccountConfirmPassword" type="password" placeholder="Confirm admin password" autocomplete="new-password" />
+          </label>
+          <button id="saveAdminAccountCredentials" type="button" class="company-adjust-toggle">Save Admin Account</button>
+        </div>
+        <div class="upload-grid">
+          <div class="photo-upload">
+            <label for="logoFile" class="upload-btn">Choose Company Logo</label>
+            <label class="upload-default-toggle" for="logoFileDefault">
+              <input id="logoFileDefault" type="checkbox" />
+              Default
+            </label>
+            <input id="logoFile" type="file" accept="image/*" />
+          </div>
+          <button id="logoAdjustToggle" type="button" class="company-adjust-toggle">Adjust Logo</button>
+          <div id="logoAdjustPanel" class="company-adjust-grid" hidden>
+            <label>Logo X <input id="logoX" type="range" min="-120" max="120" value="0" /></label>
+            <label>Logo Y <input id="logoY" type="range" min="-80" max="80" value="0" /></label>
+            <label>Scale <input id="logoScale" type="range" min="60" max="220" value="100" /></label>
+          </div>
+        </div>
+        <div class="admin-settings-grid">
+          <div class="theme-tools">
+            <label>Front Theme Source
+              <select id="frontThemeSource">
+                <option value="builtin">Built-in Theme</option>
+                <option value="file">Theme Photo File</option>
+              </select>
+            </label>
+            <label id="frontThemeBuiltinRow">Front Theme
+              <select id="frontTheme">
+                <option value="plain">Plain</option>
+                <option value="blue">Blue Wave</option>
+                <option value="emerald">Emerald</option>
+                <option value="sunset">Sunset</option>
+              </select>
+            </label>
+            <div id="frontThemeFileRow" class="photo-upload" hidden>
+              <label for="frontThemeFile" class="upload-btn">Choose Front Theme Photo</label>
+              <label class="upload-default-toggle" for="frontThemeFileDefault">
+                <input id="frontThemeFileDefault" type="checkbox" />
+                Default
+              </label>
+              <input id="frontThemeFile" type="file" accept="image/*" />
+            </div>
+          </div>
+          <div class="theme-tools">
+            <label>Back Theme Source
+              <select id="backThemeSource">
+                <option value="builtin">Built-in Theme</option>
+                <option value="file">Theme Photo File</option>
+              </select>
+            </label>
+            <label id="backThemeBuiltinRow">Back Theme
+              <select id="backTheme">
+                <option value="plain">Plain</option>
+                <option value="blue">Blue Wave</option>
+                <option value="emerald">Emerald</option>
+                <option value="sunset">Sunset</option>
+              </select>
+            </label>
+            <div id="backThemeFileRow" class="photo-upload" hidden>
+              <label for="backThemeFile" class="upload-btn">Choose Back Theme Photo</label>
+              <label class="upload-default-toggle" for="backThemeFileDefault">
+                <input id="backThemeFileDefault" type="checkbox" />
+                Default
+              </label>
+              <input id="backThemeFile" type="file" accept="image/*" />
+            </div>
+          </div>
+          <div class="company-tools">
+            <label>Main Company Name<input id="companyMainName" placeholder="Enter main company name" /></label>
+            <label>Sub Company Name<input id="companySubName" placeholder="Enter sub company name" /></label>
+            <label>Company Display
+              <select id="companyTextMode">
+                <option value="text">Text</option>
+                <option value="image">Name Image</option>
+              </select>
+            </label>
+            <label>Font Family
+              <select id="companyFontFamily">
+                <option value="Oswald">Oswald</option>
+                <option value="Roboto Condensed">Roboto Condensed</option>
+                <option value="Arial">Arial</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Georgia">Georgia</option>
+              </select>
+            </label>
+            <label>Main Color <input id="companyMainColor" type="color" value="#ffffff" /></label>
+            <label>Sub Color <input id="companySubColor" type="color" value="#f3c84d" /></label>
+            <div id="companyNameImageRow" class="photo-upload" hidden>
+              <label for="companyNameImageFile" class="upload-btn">Choose Company Name Image</label>
+              <input id="companyNameImageFile" type="file" accept="image/*" />
+            </div>
+            <button id="companyAdjustToggle" type="button" class="company-adjust-toggle">Adjust</button>
+            <div id="companyAdjustPanel" class="company-adjust-grid" hidden>
+              <label>Main X <input id="companyX" type="range" min="-120" max="120" value="0" /></label>
+              <label>Main Y <input id="companyY" type="range" min="-60" max="60" value="0" /></label>
+              <label>Sub X <input id="companySubX" type="range" min="-120" max="120" value="0" /></label>
+              <label>Sub Y <input id="companySubY" type="range" min="-60" max="60" value="0" /></label>
+              <label>Main Font <input id="companyMainFont" type="range" min="24" max="56" value="38" /></label>
+              <label>Sub Font <input id="companySubFont" type="range" min="14" max="36" value="24" /></label>
+            </div>
+          </div>
+          <div class="signature-tools auth-signature-tools">
+            <label>Authorized Signature Input
+              <select id="authSignatureMode">
+                <option value="upload">Upload Photo</option>
+                <option value="draw">Electronic Pad</option>
+              </select>
+            </label>
+            <label>Signature Color
+              <input id="authSignatureColor" type="color" value="#111111" />
+            </label>
+            <div id="authSignatureUploadRow" class="photo-upload">
+              <label for="authSignatureFile" class="upload-btn">Choose Signature</label>
+              <label class="upload-default-toggle" for="authSignatureFileDefault">
+                <input id="authSignatureFileDefault" type="checkbox" />
+                Default
+              </label>
+              <input id="authSignatureFile" type="file" accept="image/*" />
+            </div>
+            <button id="authSignatureAdjustToggle" type="button" class="signature-adjust-toggle">Adjust</button>
+            <div id="authSignatureAdjustPanel" class="signature-adjust-grid" hidden>
+              <label>X <input id="authSignatureX" type="range" min="-80" max="80" value="0" /></label>
+              <label>Y <input id="authSignatureY" type="range" min="-40" max="40" value="0" /></label>
+              <label>Scale <input id="authSignatureScale" type="range" min="65" max="180" value="100" /></label>
+            </div>
+          <div id="authSignaturePadWrap" class="signature-pad-wrap" hidden>
+            <canvas id="authSignaturePad" class="signature-pad-canvas" width="520" height="180" aria-label="Authorized signature drawing pad"></canvas>
+            <div class="signature-pad-actions">
+              <button id="clearAuthSignaturePad" type="button">Clear Pad</button>
+              <button id="useAuthPadSignature" type="button">Use Drawn Signature</button>
+            </div>
+          </div>
+          </div>
+          <label>Authorized Signatory<input id="signatory" placeholder="Enter signatory name" /></label>
+          <label>Signatory Title<input id="signatoryTitle" placeholder="Enter signatory title" /></label>
+          <label>Address<input id="address" placeholder="Enter office address" /></label>
+          <label>Telephone<input id="telephone" placeholder="Enter office telephone" /></label>
+          <label>Card Notice
+            <textarea id="noticeText" rows="4">This card is non-transferable Always carry
+you card during office hours.
+in case of loss, inform issuing authority.
+If found, please call our main office</textarea>
+          </label>
+          <button id="watermarkAdjustToggle" type="button" class="company-adjust-toggle">Adjust Watermark</button>
+          <div id="watermarkAdjustPanel" class="watermark-tools" hidden>
+            <label class="watermark-toggle">
+              <input id="showWatermark" type="checkbox" />
+              Show Watermark
+            </label>
+            <label>Watermark Text<input id="watermarkText" placeholder="Enter watermark text" /></label>
+            <label>Layer
+              <select id="watermarkLayer">
+                <option value="over">Over Content</option>
+                <option value="under">Under Content</option>
+              </select>
+            </label>
+            <label>Rows <input id="watermarkRows" type="range" min="1" max="8" value="4" /></label>
+            <label>Columns <input id="watermarkCols" type="range" min="1" max="6" value="3" /></label>
+            <label>Opacity <input id="watermarkOpacity" type="range" min="6" max="45" value="18" /></label>
+            <label>Color <input id="watermarkColor" type="color" value="#ffffff" /></label>
+            <label>Size <input id="watermarkSize" type="range" min="14" max="56" value="28" /></label>
+            <label>Rotation <input id="watermarkRotate" type="range" min="-60" max="60" value="-27" /></label>
+          </div>
+          <label class="watermark-toggle">
+            <input id="showQrCode" type="checkbox" checked />
+            Show QR Code
+          </label>
+          <button id="qrAdjustToggle" type="button" class="company-adjust-toggle">Adjust QR</button>
+          <div id="qrAdjustPanel" class="company-adjust-grid" hidden>
+            <label>QR X <input id="qrX" type="range" min="-120" max="120" value="0" /></label>
+            <label>QR Y <input id="qrY" type="range" min="-120" max="120" value="0" /></label>
+          </div>
+        </div>
+      </section>
+
+      <div id="userSettingsPanel" class="form-grid user-form-grid">
+        <div class="profile-tools">
+          <div class="photo-upload">
+            <label for="photoFile" class="upload-btn">Choose Profile Photo</label>
+            <input id="photoFile" type="file" accept="image/*" />
+          </div>
+          <button id="profileAdjustToggle" type="button" class="profile-adjust-toggle">Adjust</button>
+          <div id="profileAdjustPanel" class="profile-adjust-grid" hidden>
+            <label>X <input id="profileX" type="range" min="-60" max="60" value="0" /></label>
+            <label>Y <input id="profileY" type="range" min="-60" max="60" value="0" /></label>
+            <label>Scale <input id="profileScale" type="range" min="70" max="135" value="100" /></label>
+          </div>
+        </div>
+        <div class="signature-tools">
+          <label>Signature Input
+            <select id="signatureMode">
+              <option value="upload">Upload Photo</option>
+              <option value="draw">Electronic Pad</option>
+            </select>
+          </label>
+          <label>Signature Color
+            <input id="signatureColor" type="color" value="#111111" />
+          </label>
+          <div id="signatureUploadRow" class="photo-upload">
+            <label for="signatureFile" class="upload-btn">Choose Signature</label>
+            <input id="signatureFile" type="file" accept="image/*" />
+          </div>
+          <button id="signatureAdjustToggle" type="button" class="signature-adjust-toggle">Adjust</button>
+          <div id="signatureAdjustPanel" class="signature-adjust-grid" hidden>
+            <label>X <input id="signatureX" type="range" min="-80" max="80" value="0" /></label>
+            <label>Y <input id="signatureY" type="range" min="-40" max="40" value="0" /></label>
+            <label>Scale <input id="signatureScale" type="range" min="65" max="160" value="100" /></label>
+          </div>
+          <div id="signaturePadWrap" class="signature-pad-wrap" hidden>
+            <canvas id="signaturePad" class="signature-pad-canvas" width="520" height="180" aria-label="Signature drawing pad"></canvas>
+            <div class="signature-pad-actions">
+              <button id="clearSignaturePad" type="button">Clear Pad</button>
+              <button id="usePadSignature" type="button">Use Drawn Signature</button>
+            </div>
+          </div>
+        </div>
+        <label>Employee Name<input id="employeeName" placeholder="Enter employee name" /></label>
+        <label>Position<input id="position" placeholder="Enter position" /></label>
+        <label>Employee No<input id="employeeNo" placeholder="Enter employee number" /></label>
+        <label>Date Hired<input id="dateHired" placeholder="MM/DD/YYYY" /></label>
+        <label>Valid Until<input id="validUntil" placeholder="MM/DD/YYYY or N/A" /></label>
+        <label>Phone No<input id="phoneNo" placeholder="Enter phone number" /></label>
+        <label>Barcode Value<input id="barcodeValue" placeholder="Custom barcode text (optional)" /></label>
+        <label>Home Address<input id="homeAddress" placeholder="Enter home address" /></label>
+        <label>Emergency Contact Person<input id="emergencyPerson" placeholder="Enter emergency contact person" /></label>
+        <label>Emergency Contact No<input id="emergencyNo" placeholder="Enter emergency contact number" /></label>
+        <label>Return Contact<input id="returnContact" placeholder="Enter return contact" /></label>
+        <label>Return Contact No<input id="returnContactNo" placeholder="Enter return contact number" /></label>
+      </div>
+    </section>
+
+    <section class="preview-wrap">
+      <article class="id-card front theme-plain" id="frontCard">
+        <header class="front-header">
+          <img id="frontLogo" class="front-logo" alt="Company logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='transparent'/%3E%3C/svg%3E" />
+          <img id="frontCompanyImage" class="front-company-image" alt="Company name image" hidden src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='120'%3E%3Crect width='100%25' height='100%25' fill='transparent'/%3E%3C/svg%3E" />
+          <div class="brand-lines">
+            <div class="kaking" id="frontKaking">&nbsp;</div>
+            <h2 id="frontCompany">&nbsp;</h2>
+          </div>
+        </header>
+
+        <div class="top-swoosh" aria-hidden="true"></div>
+
+        <div class="photo-ring" id="photoRing">
+          <img id="profilePhoto" alt="Employee" draggable="false" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Crect width='100%25' height='100%25' fill='%23d7d7d7'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23666' font-size='28' font-family='Arial'%3EPHOTO%3C/text%3E%3C/svg%3E" />
+        </div>
+
+        <h3 id="frontName">&nbsp;</h3>
+        <p class="role" id="frontPosition">&nbsp;</p>
+
+        <div class="signature-line">
+          <img id="employeeSignature" alt="Employee signature" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Crect width='100%25' height='100%25' fill='transparent'/%3E%3C/svg%3E" />
+          <span>Employee's Signature</span>
+        </div>
+
+        <dl class="meta">
+          <div><dt>Employee No:</dt><dd id="frontEmployeeNo">&nbsp;</dd></div>
+          <div><dt>Date Hired:</dt><dd id="frontDateHired">&nbsp;</dd></div>
+          <div><dt>Valid Until:</dt><dd id="frontValidUntil">&nbsp;</dd></div>
+          <div><dt>Phone No:</dt><dd id="frontPhoneNo">&nbsp;</dd></div>
+        </dl>
+
+        <div class="barcode-wrap">
+          <svg id="barcodeSvg" class="barcode" viewBox="0 0 300 78" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div class="card-watermark" id="frontWatermark" hidden>&nbsp;</div>
+      </article>
+
+      <article class="id-card back theme-plain" id="backCard">
+        <section class="back-content">
+          <p class="home-address-line"><strong>Home Address</strong><br><span id="backHomeAddress">&nbsp;</span></p>
+          <p class="emergency-contact-line"><strong>In Case of Emergency Contact</strong><br><span id="backEmergencyPerson">&nbsp;</span><br><span id="backEmergencyNo">&nbsp;</span></p>
+          <p class="return-contact-line"><strong>If found please return or call</strong><br><span id="backReturn">&nbsp;</span><br><span id="backReturnNo">&nbsp;</span></p>
+
+          <div class="auth-line">
+            <img id="authorizedSignature" alt="Authorized signature" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Crect width='100%25' height='100%25' fill='transparent'/%3E%3C/svg%3E" />
+            <strong id="backSignatory">&nbsp;</strong>
+            <span id="backSignatoryTitle">&nbsp;</span>
+          </div>
+
+          <p class="notice" id="backNotice">&nbsp;</p>
+          <div id="backQrWrap" class="back-qr-wrap">
+            <canvas id="backQrCanvas" width="96" height="96" aria-label="Back QR code"></canvas>
+          </div>
+        </section>
+
+        <footer>
+          <p id="backAddress">&nbsp;</p>
+          <p>Telephone No. <span id="backTelephone">&nbsp;</span></p>
+        </footer>
+        <div class="card-watermark" id="backWatermark" hidden>&nbsp;</div>
+      </article>
+    </section>
+  </main>
+
+  <div id="cardZoomModal" class="card-zoom-modal" hidden>
+    <div class="card-zoom-head">
+      <p id="cardZoomTitle" class="card-zoom-title">ID Preview</p>
+      <button id="cardZoomClose" type="button" class="card-zoom-close">Close</button>
+    </div>
+    <img id="cardZoomImage" class="card-zoom-image" alt="Zoomed ID preview" />
+  </div>
+
+  <section class="credits-box app-credit" aria-label="Footer Credit">
+    <img
+      id="creatorCreditPhoto"
+      class="creator-credit-photo"
+      alt="Creator photo"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='80' fill='%23cfd7ea'/%3E%3Ccircle cx='80' cy='63' r='28' fill='%23889abf'/%3E%3Cpath d='M30 140c9-25 29-39 50-39s41 14 50 39' fill='%23889abf'/%3E%3C/svg%3E"
+    />
+    <p id="creatorCreditText" class="footer-credit-text">Powered by Rafael Betinol — Professional &amp; Secure ID Creation</p>
+    <button id="creatorTrademarkBtn" type="button" class="credit-photo-set" aria-label="Edit trademark settings" hidden>TM</button>
+  </section>
+
+  <div id="entryLoginModal" class="admin-login-modal">
+    <div class="admin-login-card" role="dialog" aria-modal="true" aria-labelledby="entryLoginTitle">
+      <img
+        id="entryLoginLogo"
+        class="entry-login-logo"
+        alt="Company logo"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='transparent'/%3E%3C/svg%3E"
+      />
+      <h2 id="entryLoginTitle">Sign In</h2>
+      <p>Login first to open the ID Card Creator.</p>
+      <label>Role
+        <select id="entryLoginRole">
+          <option value="admin">Admin</option>
+          <option value="superadmin">Super Admin</option>
+        </select>
+      </label>
+      <label>Username
+        <input id="entryLoginUsername" type="text" placeholder="Enter username" autocomplete="username" />
+      </label>
+      <label>Password
+        <input id="entryLoginPassword" type="password" placeholder="Enter password" autocomplete="current-password" />
+      </label>
+      <div class="admin-login-actions">
+        <button id="entryLoginSubmit" type="button">Login</button>
+      </div>
+      <p id="entryLoginError" class="admin-login-error" hidden>Invalid credentials for selected role.</p>
+    </div>
+  </div>
+
+  <div id="adminLoginModal" class="admin-login-modal" hidden>
+    <div class="admin-login-card" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <h2 id="adminLoginTitle">Super Admin Login</h2>
+      <p>Enter super admin credentials to unlock settings.</p>
+      <label>Username
+        <input id="adminUsername" type="text" placeholder="Enter username" autocomplete="username" />
+      </label>
+      <label>Password
+        <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password" />
+      </label>
+      <div class="admin-login-actions">
+        <button id="adminLoginSubmit" type="button">Login</button>
+        <button id="adminLoginCancel" type="button">Cancel</button>
+      </div>
+      <p id="adminLoginError" class="admin-login-error" hidden>Invalid username or password.</p>
+    </div>
+  </div>
+
+  <div id="creatorTrademarkModal" class="admin-login-modal" hidden>
+    <div class="admin-login-card" role="dialog" aria-modal="true" aria-labelledby="creatorTrademarkTitle">
+      <h2 id="creatorTrademarkTitle">TM Editor</h2>
+      <p>Enter super admin username and password to update footer credit and creator photo.</p>
+      <label>Username
+        <input id="creatorTrademarkUsername" type="text" placeholder="Enter super admin username" autocomplete="username" />
+      </label>
+      <label>Password
+        <input id="creatorTrademarkPassword" type="password" placeholder="Enter super admin password" autocomplete="current-password" />
+      </label>
+      <label>Footer Description
+        <input id="creatorCreditTextInput" type="text" placeholder="Enter footer credit text" />
+      </label>
+      <div class="photo-upload">
+        <label for="creatorCreditPhotoFile" class="upload-btn">Choose Creator Photo</label>
+        <input id="creatorCreditPhotoFile" type="file" accept="image/*" />
+      </div>
+      <div class="admin-login-actions">
+        <button id="creatorTrademarkSave" type="button">Save</button>
+        <button id="creatorTrademarkCancel" type="button">Cancel</button>
+      </div>
+      <p id="creatorTrademarkError" class="admin-login-error" hidden>Invalid super admin username or password.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
